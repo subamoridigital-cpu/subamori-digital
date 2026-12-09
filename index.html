@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       DEPLOYMENT: replace YOUR-DOMAIN.com below with your live
+       Vercel or custom domain (e.g. https://subamoridigital.com/).
+       Canonical, Open Graph, and JSON-LD URLs need absolute links.
+       ============================================================ -->
+  <title>Subamori Digital | Websites That Turn Texas Searches Into Calls</title>
+  <meta name="description" content="Fast, mobile-first websites and local SEO for Texas contractors, roofers, cleaners, and service businesses. Free homepage preview, delivered in 5–7 days." />
+  <meta name="theme-color" content="#020617" />
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/" />
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Subamori Digital" />
+  <meta property="og:title" content="Subamori Digital | Websites That Turn Texas Searches Into Calls" />
+  <meta property="og:description" content="Mobile-first websites and local SEO for Texas roofers, remodelers, cleaners, and home service pros. Free homepage preview, delivered in 5–7 days." />
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/" />
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- JSON-LD: ProfessionalService. Update URLs with your live domain. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Subamori Digital",
+    "description": "Web design and local SEO studio building fast, mobile-first websites and lead-generation pages for Texas contractors and local service businesses.",
+    "url": "https://YOUR-DOMAIN.com/",
+    "logo": "https://YOUR-DOMAIN.com/logo.png",
+    "image": "https://YOUR-DOMAIN.com/logo.png",
+    "email": "subamoridigital@gmail.com",
+    "founder": { "@type": "Person", "name": "Josep Arismendiz" },
+    "areaServed": { "@type": "State", "name": "Texas" },
+    "serviceType": [
+      "Website design for contractors",
+      "Local SEO for service businesses",
+      "Landing pages for lead generation"
+    ]
+  }
+  </script>
+
+  <!-- Fonts: display=swap keeps text visible while loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ---------- Base ---------- */
+    html { scroll-padding-top: 88px; }
+    body { background: #020617; }
+
+    /* Visible keyboard focus on every interactive control */
+    :focus-visible { outline: 2px solid #fb923c; outline-offset: 3px; border-radius: 8px; }
+    input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #fb923c; outline-offset: 2px; }
+
+    /* ---------- Editorial bands ---------- */
+    .band-light { background: #f5f5f4; color: #0f172a; }
+    .band-light .muted { color: #475569; }
+    .band-light .eyebrow { color: #c2410c; }
+    .band-dark-2 { background: linear-gradient(180deg, #0b1120 0%, #020617 100%); }
+
+    /* ---------- Ambient glow (kept subtle) ---------- */
+    .glow-orb { position: absolute; border-radius: 9999px; filter: blur(100px); pointer-events: none; z-index: 0; opacity: .22; }
+    .grain::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .03;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+    .hero-spot {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 35%), rgba(249,115,22,.12), transparent 60%);
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn-primary { position: relative; overflow: hidden; isolation: isolate; transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease; }
+    .btn-primary::after {
+      content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,.3), transparent);
+      transform: skewX(-20deg); transition: left .7s ease; z-index: -1;
+    }
+    .btn-primary:hover::after { left: 130%; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -10px rgba(249,115,22,.5); }
+    .btn-primary:active { transform: translateY(0) scale(.98); }
+    .btn-ghost { transition: transform .25s ease, border-color .25s ease, background-color .25s ease; }
+    .btn-ghost:hover { transform: translateY(-2px); }
+
+    /* ---------- Cards ---------- */
+    .card { transition: transform .45s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .45s ease; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(249,115,22,.35); box-shadow: 0 24px 50px -28px rgba(15,23,42,.35); }
+
+    /* Selected package: one persistent, calm highlight synced with the dropdown */
+    .plan-card { transition: border-color .3s ease, box-shadow .3s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
+    .plan-card.is-selected { border-color: #ea580c; box-shadow: 0 0 0 3px rgba(234,88,12,.14), 0 24px 50px -28px rgba(234,88,12,.35); }
+    .plan-card .select-tag { opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease; }
+    .plan-card.is-selected .select-tag { opacity: 1; transform: none; }
+
+    /* ---------- Desktop-only tilt + glare ---------- */
+    .tilt { transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+    .tilt-glare {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease; z-index: 5;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.06), transparent 50%);
+    }
+    .tilt:hover .tilt-glare { opacity: 1; }
+
+    /* ---------- Scroll reveal ---------- */
+    .reveal {
+      opacity: 0; transform: translateY(28px) scale(.985);
+      transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+      transition-delay: var(--d, 0ms);
+    }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .no-js .reveal { opacity: 1; transform: none; }
+
+    /* ---------- Scroll progress ---------- */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%; z-index: 100;
+      background: linear-gradient(90deg, #ea580c, #f97316);
+    }
+
+    /* ---------- Nav ---------- */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+      background: #f97316; transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+    }
+    .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+    .nav-link.is-active { color: #fff; }
+
+    /* ---------- Mobile drawer ---------- */
+    #mobile-drawer { transform: translateX(100%); visibility: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), visibility .35s; }
+    #mobile-drawer.open { transform: translateX(0); visibility: visible; }
+    #drawer-backdrop { opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+    #drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    /* ---------- Mockup helpers ---------- */
+    .chip { font-size: 10px; line-height: 1; padding: 5px 8px; border-radius: 9999px; background: rgba(148,163,184,.1); border: 1px solid rgba(148,163,184,.22); color: #cbd5e1; white-space: nowrap; }
+    .chip-on { background: rgba(249,115,22,.16); border-color: rgba(249,115,22,.5); color: #fed7aa; }
+    .mock-shadow { box-shadow: 0 40px 80px -36px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.05) inset; }
+
+    /* ---------- FAQ accordion (grid-rows animation, native <details> kept) ---------- */
+    details summary { list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    .faq-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); }
+    .faq-item.is-open .faq-wrap { grid-template-rows: 1fr; }
+    .faq-inner { overflow: hidden; min-height: 0; }
+    .faq-icon { transition: transform .3s ease; }
+    .faq-item.is-open .faq-icon { transform: rotate(45deg); }
+
+    /* ---------- Toast ---------- */
+    #toast { transform: translateY(20px); opacity: 0; transition: all .35s ease; pointer-events: none; }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ---------- Small-screen safety (360px) ---------- */
+    html, body { max-width: 100%; overflow-wrap: anywhere; }
+    @media (max-width: 380px) {
+      .hero-title { font-size: 2.25rem; line-height: 1.08; }
+      .showcase-mock { min-height: 14rem; }
+    }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important; scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .tilt { transform: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-100 bg-slate-950 overflow-x-hidden">
+  <script>document.documentElement.classList.remove('no-js');</script>
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-orange-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
+
+  <div id="page">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-50 bg-slate-950/85 backdrop-blur-xl border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="#top" class="flex items-center gap-3 rounded-lg" aria-label="Subamori Digital home">
+          <img src="logo.png" alt="Subamori Digital logo" width="40" height="40" class="w-10 h-10 rounded-full object-cover border border-orange-500/40" />
+          <div>
+            <span class="font-display font-bold text-lg tracking-tight text-white block leading-none">SUBAMORI</span>
+            <span class="font-mono text-[10px] font-semibold tracking-[0.2em] text-orange-500 uppercase">Digital</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300" aria-label="Primary">
+          <a href="#services" class="nav-link hover:text-white transition" data-nav>Services</a>
+          <a href="#demos" class="nav-link hover:text-white transition" data-nav>Live Demos</a>
+          <a href="#packages" class="nav-link hover:text-white transition" data-nav>Packages</a>
+          <a href="#process" class="nav-link hover:text-white transition" data-nav>Process</a>
+          <a href="#faq" class="nav-link hover:text-white transition" data-nav>FAQ</a>
+          <a href="#contact" class="btn-primary bg-orange-600 hover:bg-orange-500 text-white font-semibold px-4 py-2 rounded-lg">Get a Free Demo</a>
+        </nav>
+
+        <button id="menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-700 text-slate-200 hover:border-orange-500 transition" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+
+    <!-- ================= HERO (obsidian) ================= -->
+    <section id="top" class="grain relative overflow-hidden py-24 sm:py-28 md:py-40 px-4 scroll-mt-0">
+      <div class="glow-orb bg-orange-600 w-96 h-96 -top-24 -left-24"></div>
+      <div class="glow-orb bg-orange-500/60 w-80 h-80 top-10 -right-20"></div>
+      <div class="hero-spot" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto text-center">
+        <span class="reveal inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-orange-400 border border-orange-500/25 px-3.5 py-1.5 rounded-full mb-8">
+          Built for Texas Contractors &amp; Service Businesses
+        </span>
+        <h1 class="hero-title reveal font-display text-[2.5rem] leading-[1.05] sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-7" style="--d:80ms">
+          Websites Engineered to Turn Texas Searches Into <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-300">Phone Calls</span>
+        </h1>
+        <p class="reveal text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed" style="--d:160ms">
+          We design fast, mobile-first websites and local landing pages for roofers, remodelers, cleaners, and home service pros across Texas, delivered in 5–7 days.
+        </p>
+        <div class="reveal flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4" style="--d:240ms">
+          <a href="#contact" class="btn-primary w-full sm:w-auto text-center bg-orange-600 hover:bg-orange-500 text-white font-semibold px-7 py-3.5 rounded-xl text-base shadow-lg shadow-orange-600/15">
+            Request Your Free Custom Preview
+          </a>
+          <a href="#demos" class="btn-ghost w-full sm:w-auto text-center bg-slate-900/70 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold px-7 py-3.5 rounded-xl text-base">
+            Explore Live Industry Demos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VALUE STRIP ================= -->
+    <section aria-label="Key benefits" class="bg-slate-900/60 border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="reveal flex items-center gap-3" style="--d:0ms">
+          <span class="text-orange-500 text-xl" aria-hidden="true">⚡</span>
+          <div><p class="font-display font-bold text-white text-sm">Mobile-First Speed</p><p class="text-xs text-slate-400">Built for phone visitors</p></div>
+        </div>
+        <div class="reveal flex items-center gap-3" style="--d:100ms">
+          <span class="text-orange-500 text-xl" aria-hidden="true">📍</span>
+          <div><p class="font-display font-bold text-white text-sm">Local SEO Ready</p><p class="text-xs text-slate-400">Texas city pages</p></div>
+        </div>
+        <div class="reveal flex items-center gap-3" style="--d:200ms">
+          <span class="text-orange-500 text-xl" aria-hidden="true">👀</span>
+          <div><p class="font-display font-bold text-white text-sm">Free Preview First</p><p class="text-xs text-slate-400">See it before you commit</p></div>
+        </div>
+        <div class="reveal flex items-center gap-3" style="--d:300ms">
+          <span class="text-orange-500 text-xl" aria-hidden="true">🚀</span>
+          <div><p class="font-display font-bold text-white text-sm">5–7 Day Delivery</p><p class="text-xs text-slate-400">Fast, full build</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES (light band) ================= -->
+    <section id="services" class="band-light py-24 sm:py-32 px-4 scroll-mt-24">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal max-w-2xl mb-14 sm:mb-20">
+          <span class="eyebrow font-mono text-xs uppercase tracking-[0.2em]">What we do</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-4">What we build for your business.</h2>
+          <p class="muted text-base sm:text-lg leading-relaxed">No bloated agency retainers. Just clean, high-speed web assets built to convert mobile visitors into booked jobs.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="reveal card bg-white border border-stone-200 p-7 sm:p-8 rounded-2xl" style="--d:0ms">
+            <div class="font-mono text-orange-700 font-semibold text-xs uppercase tracking-wider mb-4">01 · Conversion Design</div>
+            <h3 class="font-display text-xl font-bold mb-3">Mobile-First Service Websites</h3>
+            <p class="muted text-sm leading-relaxed">Over 75% of local homeowners search on their phones. We place click-to-call buttons, trust badges, and instant quote forms front and center.</p>
+          </div>
+          <div class="reveal card bg-white border border-stone-200 p-7 sm:p-8 rounded-2xl" style="--d:120ms">
+            <div class="font-mono text-orange-700 font-semibold text-xs uppercase tracking-wider mb-4">02 · Local Visibility</div>
+            <h3 class="font-display text-xl font-bold mb-3">On-Page Local SEO Structure</h3>
+            <p class="muted text-sm leading-relaxed">Clean code, fast load speeds, and city-targeted service pages structured to help your business stand out in Texas search results and Google Maps.</p>
+          </div>
+          <div class="reveal card bg-white border border-stone-200 p-7 sm:p-8 rounded-2xl" style="--d:240ms">
+            <div class="font-mono text-orange-700 font-semibold text-xs uppercase tracking-wider mb-4">03 · Lead Capture</div>
+            <h3 class="font-display text-xl font-bold mb-3">Direct Quote Routing</h3>
+            <p class="muted text-sm leading-relaxed">Every estimate request goes straight to your inbox so you can follow up fast and close jobs before competitors call back.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LIVE DEMOS (obsidian showcase) ================= -->
+    <section id="demos" class="band-dark-2 py-24 sm:py-32 px-4 border-y border-slate-800/80 scroll-mt-24">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal max-w-2xl mx-auto text-center mb-14 sm:mb-20">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-orange-500">Live previews</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mt-4 mb-4">Live industry demos.</h2>
+          <p class="text-slate-400 text-base sm:text-lg leading-relaxed">Preview how we structure high-converting websites for Texas service companies. Every layout is customized to your brand.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 md:gap-10">
+          <!-- Roofing showcase -->
+          <article class="reveal bg-slate-950 border border-slate-800 hover:border-orange-500/40 transition rounded-3xl overflow-hidden" style="--d:0ms">
+            <div class="tilt relative h-full flex flex-col" data-tilt>
+              <div class="tilt-glare"></div>
+              <div class="showcase-mock relative h-64 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 p-5 sm:p-6 border-b border-slate-800 mock-shadow">
+                <div class="relative flex items-center justify-between gap-2">
+                  <span class="font-display font-bold text-xs tracking-wide text-white flex items-center gap-2">
+                    <span class="w-5 h-5 rounded bg-orange-600 inline-flex items-center justify-center text-[10px]" aria-hidden="true">🏠</span>LONE STAR ROOF
+                  </span>
+                  <span class="font-mono text-[10px] text-orange-300 bg-orange-500/15 border border-orange-500/30 px-2 py-1 rounded">(214) 555-0198</span>
+                </div>
+                <div class="relative mt-6">
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-orange-400">Hail season alert</p>
+                  <p class="font-display text-xl sm:text-2xl font-bold text-white leading-tight mt-1">Hail damage? Get a free roof inspection.</p>
+                  <div class="flex flex-wrap gap-1.5 mt-3">
+                    <span class="chip">Insurance claim help</span>
+                    <span class="chip">Same-week visits</span>
+                    <span class="chip">Storm-ready crews</span>
+                  </div>
+                  <span class="inline-block mt-5 bg-orange-600 text-white text-xs font-semibold px-3 py-2 rounded-md">Book Inspection →</span>
+                </div>
+                <span class="absolute bottom-3 right-4 font-mono text-[9px] tracking-widest text-slate-500">SAMPLE LAYOUT</span>
+              </div>
+              <div class="p-6 sm:p-8 flex flex-col flex-1">
+                <span class="text-xs font-semibold uppercase tracking-wider text-orange-400">Contractors &amp; Exteriors</span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-2 mb-3">Texas Roofing &amp; Storm Restoration</h3>
+                <p class="text-slate-400 text-sm mb-7 leading-relaxed flex-1">Built for roofers handling hail inspections, roof replacements, and insurance claims. Features emergency call triggers and fast estimate capture.</p>
+                <a href="#contact" data-industry="Roofing &amp; Storm Restoration" class="industry-cta btn-ghost inline-flex items-center justify-center bg-slate-900 hover:bg-orange-600 text-white border border-slate-700 hover:border-orange-500 font-semibold px-5 py-3 rounded-xl text-sm">
+                  Request Roofing Demo Link &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cleaning showcase -->
+          <article class="reveal bg-slate-950 border border-slate-800 hover:border-orange-500/40 transition rounded-3xl overflow-hidden" style="--d:120ms">
+            <div class="tilt relative h-full flex flex-col" data-tilt>
+              <div class="tilt-glare"></div>
+              <div class="showcase-mock relative h-64 overflow-hidden bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 p-5 sm:p-6 border-b border-slate-800 mock-shadow">
+                <div class="relative flex items-center justify-between gap-2">
+                  <span class="font-display font-bold text-xs tracking-wide text-white flex items-center gap-2">
+                    <span class="w-5 h-5 rounded bg-orange-600 inline-flex items-center justify-center text-[10px]" aria-hidden="true">✨</span>SPARKLE CLEAN TX
+                  </span>
+                  <span class="font-mono text-[10px] text-orange-300 bg-orange-500/15 border border-orange-500/30 px-2 py-1 rounded">Book now</span>
+                </div>
+                <div class="relative mt-6">
+                  <p class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">Spotless homes, booked in 60 seconds.</p>
+                  <div class="grid grid-cols-3 gap-2 mt-5">
+                    <div class="rounded-md bg-orange-600/20 border border-orange-500/60 p-2">
+                      <p class="text-[11px] font-semibold text-orange-100">Recurring</p>
+                      <p class="font-mono text-[9px] text-orange-300/80 mt-0.5">Weekly / biweekly</p>
+                    </div>
+                    <div class="rounded-md bg-slate-800/60 border border-slate-700 p-2">
+                      <p class="text-[11px] font-semibold text-slate-200">Move-out</p>
+                      <p class="font-mono text-[9px] text-slate-500 mt-0.5">Deposit-ready</p>
+                    </div>
+                    <div class="rounded-md bg-slate-800/60 border border-slate-700 p-2">
+                      <p class="text-[11px] font-semibold text-slate-200">Deep clean</p>
+                      <p class="font-mono text-[9px] text-slate-500 mt-0.5">Top to bottom</p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-5" aria-hidden="true">
+                    <span class="font-mono text-[9px] text-slate-500 w-6">MON</span>
+                    <span class="chip">Mon 9:00</span>
+                    <span class="chip chip-on">Wed 9:00</span>
+                    <span class="chip">Fri 1:00</span>
+                  </div>
+                </div>
+                <span class="absolute bottom-3 right-4 font-mono text-[9px] tracking-widest text-slate-500">SAMPLE LAYOUT</span>
+              </div>
+              <div class="p-6 sm:p-8 flex flex-col flex-1">
+                <span class="text-xs font-semibold uppercase tracking-wider text-orange-400">Residential &amp; Commercial</span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white mt-2 mb-3">Home Cleaning &amp; Detailing Services</h3>
+                <p class="text-slate-400 text-sm mb-7 leading-relaxed flex-1">Designed for recurring house cleaning, move-out cleanings, and mobile detailing with clear service packages and instant booking inquiries.</p>
+                <a href="#contact" data-industry="Home Cleaning &amp; Detailing" class="industry-cta btn-ghost inline-flex items-center justify-center bg-slate-900 hover:bg-orange-600 text-white border border-slate-700 hover:border-orange-500 font-semibold px-5 py-3 rounded-xl text-sm">
+                  Request Cleaning Demo Link &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PACKAGES (light band) ================= -->
+    <section id="packages" class="band-light py-24 sm:py-32 px-4 scroll-mt-24">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+          <span class="eyebrow font-mono text-xs uppercase tracking-[0.2em]">Service packages</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mt-4 mb-4">Pick your starting point.</h2>
+          <p class="muted text-base sm:text-lg leading-relaxed">Both options start with a free homepage preview, so you see the design before you commit.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+          <article class="plan-card reveal card bg-white border border-stone-200 rounded-3xl p-7 sm:p-9 flex flex-col" data-plan-card="Starter Landing Page" style="--d:0ms">
+            <div class="flex items-center justify-between gap-3">
+              <p class="font-mono text-xs uppercase tracking-widest text-stone-500">Starter</p>
+              <span class="select-tag font-mono text-[10px] uppercase tracking-widest bg-orange-600 text-white px-2.5 py-1 rounded-full">Selected</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold mt-2">Starter Landing Page</h3>
+            <p class="muted text-sm mt-2 leading-relaxed">One focused page for a single service or city. A fast, credible online presence that starts generating calls.</p>
+            <p class="font-display text-lg font-semibold mt-6 sm:mt-7">Quoted after your free preview</p>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-orange-700 mt-1">50% to start · 50% at launch · 5–7 days</p>
+            <ul class="mt-6 space-y-3 text-sm text-stone-700 flex-1">
+              <li class="flex gap-2"><span class="text-orange-600" aria-hidden="true">✓</span>One conversion-focused page</li>
+              <li class="flex gap-2"><span class="text-orange-600" aria-hidden="true">✓</span>Click-to-call button and quote form</li>
+              <li class="flex gap-2"><span class="text-orange-600" aria-hidden="true">✓</span>Mobile-first layout and speed setup</li>
+              <li class="flex gap-2"><span class="text-orange-600" aria-hidden="true">✓</span>Basic on-page local SEO</li>
+              <li class="flex gap-2"><span class="text-orange-600" aria-hidden="true">✓</span>SSL, hosting setup, and domain handover</li>
+            </ul>
+            <a href="#contact" data-plan="Starter Landing Page" class="plan-cta btn-ghost mt-8 sm:mt-9 inline-flex items-center justify-center bg-stone-900 hover:bg-orange-600 text-white font-semibold px-5 py-3.5 rounded-xl text-sm">Choose Starter</a>
+          </article>
+
+          <article class="plan-card reveal card relative bg-white border-2 border-orange-500 rounded-3xl p-7 sm:p-9 flex flex-col" data-plan-card="Full Local Service Website" style="--d:120ms">
+            <span class="absolute -top-3 right-6 sm:right-8 font-mono text-[10px] uppercase tracking-widest bg-orange-600 text-white px-3 py-1 rounded-full">Most popular</span>
+            <div class="flex items-center justify-between gap-3">
+              <p class="font-mono text-xs uppercase tracking-widest text-orange-700">Full</p>
+              <span class="select-tag font-mono text-[10px] uppercase tracking-widest bg-stone-900 text-white px-2.5 py-1 rounded-full">Selected</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold mt-2">Full Local Service Website</h3>
+            <p class="muted text-sm mt-2 leading-relaxed">A complete multi-page site with service and city pages built to rank and convert across your Texas service areas.</p>
+            <p class="font-display text-lg font-semibold mt-6 sm:mt-7">Quoted after your free preview</p>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-orange-700 mt-1">50% to start · 50% at launch · 5–7 days</p>
+            <ul class="mt-6 space-y-3 text-sm text-stone-700 flex-1">
+              <li class="flex gap-2"><span class="text-orange-600" aria-hidden="true">✓</span>Everything in Starter, plus multiple pages</li>
+              <li class="flex gap-2"><span class="text-orange-600" aria-hidden="true">✓</span>Service pages and city-targeted pages</li>
+              <li class="flex gap-2"><span class="text-orange-600" aria-hidden="true">✓</span>Local SEO structure and Google Maps alignment</li>
+              <li class="flex gap-2"><span class="text-orange-600" aria-hidden="true">✓</span>Direct quote routing to your inbox</li>
+              <li class="flex gap-2"><span class="text-orange-600" aria-hidden="true">✓</span>2 revision rounds included</li>
+            </ul>
+            <a href="#contact" data-plan="Full Local Service Website" class="plan-cta btn-primary mt-8 sm:mt-9 inline-flex items-center justify-center bg-orange-600 hover:bg-orange-500 text-white font-semibold px-5 py-3.5 rounded-xl text-sm">Choose Full Site</a>
+          </article>
+        </div>
+
+        <p class="reveal text-center text-sm muted mt-10 max-w-2xl mx-auto leading-relaxed">
+          Payment is split into a 50-50 milestone: 50% to start the build and 50% at launch. Final pricing is confirmed after we learn your services and service areas.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS (obsidian) ================= -->
+    <section id="process" class="py-24 sm:py-32 px-4 scroll-mt-24">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-orange-500">How it works</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mt-4 mb-4">Simple 3-step launch.</h2>
+          <p class="text-slate-400 text-base sm:text-lg">See your design concept first, with no guesswork before moving forward.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 text-center">
+          <div class="reveal card p-7 rounded-2xl border border-slate-800 bg-slate-900/50" style="--d:0ms">
+            <div class="w-11 h-11 rounded-full bg-orange-600/15 text-orange-400 font-display font-bold flex items-center justify-center mx-auto mb-5 ring-1 ring-orange-500/30">1</div>
+            <h3 class="font-display font-bold text-white mb-2">Free Homepage Preview</h3>
+            <p class="text-slate-400 text-sm">Tell us your business name and city in Texas. We build a tailored preview so you can see the look and feel first.</p>
+          </div>
+          <div class="reveal card p-7 rounded-2xl border border-slate-800 bg-slate-900/50" style="--d:120ms">
+            <div class="w-11 h-11 rounded-full bg-orange-600/15 text-orange-400 font-display font-bold flex items-center justify-center mx-auto mb-5 ring-1 ring-orange-500/30">2</div>
+            <h3 class="font-display font-bold text-white mb-2">5–7 Day Full Build</h3>
+            <p class="text-slate-400 text-sm">Once approved, we complete all pages, mobile optimization, SEO basics, and quote forms with 2 revision rounds included.</p>
+          </div>
+          <div class="reveal card p-7 rounded-2xl border border-slate-800 bg-slate-900/50" style="--d:240ms">
+            <div class="w-11 h-11 rounded-full bg-orange-600/15 text-orange-400 font-display font-bold flex items-center justify-center mx-auto mb-5 ring-1 ring-orange-500/30">3</div>
+            <h3 class="font-display font-bold text-white mb-2">Launch &amp; Handover</h3>
+            <p class="text-slate-400 text-sm">Your site goes live with SSL security, fast global hosting, and full ownership of your files and domain setup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ (slate band) ================= -->
+    <section id="faq" class="py-24 sm:py-32 px-4 bg-slate-900/40 border-y border-slate-800/80 scroll-mt-24">
+      <div class="max-w-3xl mx-auto">
+        <div class="reveal text-center mb-12 sm:mb-14">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-orange-500">FAQ</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight mt-4">Questions contractors ask us.</h2>
+        </div>
+        <div class="space-y-3">
+          <details class="faq-item reveal bg-slate-950 border border-slate-800 rounded-2xl px-5 sm:px-6 py-5 open:border-orange-500/30 transition" style="--d:0ms" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-white rounded-md">
+              How does pricing and payment work?
+              <span class="faq-icon text-orange-500 text-2xl leading-none" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-wrap"><div class="faq-inner">
+              <p class="text-slate-400 text-sm leading-relaxed mt-4">Your free homepage preview costs nothing. Once you approve it, the full build is split into a 50-50 milestone structure: 50% to start the build and 50% at launch, before the site goes live.</p>
+            </div></div>
+          </details>
+          <details class="faq-item reveal bg-slate-950 border border-slate-800 rounded-2xl px-5 sm:px-6 py-5 open:border-orange-500/30 transition" style="--d:80ms" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-white rounded-md">
+              Who owns the website and domain?
+              <span class="faq-icon text-orange-500 text-2xl leading-none" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-wrap"><div class="faq-inner">
+              <p class="text-slate-400 text-sm leading-relaxed mt-4">You do. At handover you receive full ownership of your files and domain setup. We never hold your site hostage or lock you into a monthly retainer.</p>
+            </div></div>
+          </details>
+          <details class="faq-item reveal bg-slate-950 border border-slate-800 rounded-2xl px-5 sm:px-6 py-5 open:border-orange-500/30 transition" style="--d:160ms" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-white rounded-md">
+              How many revisions are included?
+              <span class="faq-icon text-orange-500 text-2xl leading-none" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-wrap"><div class="faq-inner">
+              <p class="text-slate-400 text-sm leading-relaxed mt-4">Every full build includes 2 revision rounds so the site matches your brand, services, and service areas before launch.</p>
+            </div></div>
+          </details>
+          <details class="faq-item reveal bg-slate-950 border border-slate-800 rounded-2xl px-5 sm:px-6 py-5 open:border-orange-500/30 transition" style="--d:240ms" open>
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-display font-semibold text-white rounded-md">
+              How fast can my site go live?
+              <span class="faq-icon text-orange-500 text-2xl leading-none" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-wrap"><div class="faq-inner">
+              <p class="text-slate-400 text-sm leading-relaxed mt-4">Once you approve the preview, most full builds are completed in 5–7 days. Delivery timing depends on how quickly we receive your logo, photos, and service details.</p>
+            </div></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT (light band) ================= -->
+    <section id="contact" class="band-light py-24 sm:py-32 px-4 scroll-mt-24">
+      <div class="max-w-xl mx-auto">
+        <div class="reveal text-center mb-10">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-4">Get your free website demo.</h2>
+          <p class="muted text-sm">Fill out the details below or email us directly:</p>
+          <div class="mt-3 inline-flex flex-wrap justify-center items-center gap-2 bg-white border border-stone-300 rounded-lg pl-4 pr-1.5 py-1.5 max-w-full">
+            <a href="mailto:subamoridigital@gmail.com" class="font-mono text-sm text-orange-700 hover:text-orange-600 transition break-all">subamoridigital@gmail.com</a>
+            <button type="button" id="copy-email" class="text-xs font-semibold text-white bg-stone-900 hover:bg-orange-600 px-3 py-1.5 rounded-md transition">Copy</button>
+          </div>
+        </div>
+
+        <form id="lead-form" action="https://formsubmit.co/subamoridigital@gmail.com" method="POST" class="reveal bg-white border border-stone-200 p-6 sm:p-8 rounded-3xl space-y-4 shadow-xl shadow-stone-400/15">
+          <input type="hidden" name="_subject" value="New Texas Website Lead — Subamori Digital" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="industry" id="industry-field" value="" />
+          <input type="hidden" name="plan" id="plan-field" value="" />
+
+          <!-- Visible selection chips -->
+          <div id="context-bar" class="hidden rounded-xl border border-orange-300 bg-orange-50 p-3">
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-orange-700">You're requesting</span>
+              <button type="button" id="clear-selection" class="text-xs font-semibold text-stone-700 hover:text-stone-950 underline underline-offset-4">Clear all</button>
+            </div>
+            <div id="badges" class="flex flex-wrap gap-2"></div>
+          </div>
+          <p id="selection-live" class="sr-only" aria-live="polite"></p>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="industry-select" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Service of interest</label>
+              <select id="industry-select" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2.5 text-stone-900 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition">
+                <option value="">Select one</option>
+                <option value="Roofing &amp; Storm Restoration">Roofing &amp; Storm Restoration</option>
+                <option value="Home Cleaning &amp; Detailing">Home Cleaning &amp; Detailing</option>
+                <option value="Remodeling &amp; Home Improvement">Remodeling &amp; Home Improvement</option>
+                <option value="Other service business">Other service business</option>
+              </select>
+            </div>
+            <div>
+              <label for="plan-select" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Package</label>
+              <select id="plan-select" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-3 py-2.5 text-stone-900 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition">
+                <option value="">Not sure yet</option>
+                <option value="Starter Landing Page">Starter Landing Page</option>
+                <option value="Full Local Service Website">Full Local Service Website</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Your Name</label>
+            <input id="name" type="text" name="name" required autocomplete="name" placeholder="John Miller" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-4 py-2.5 text-stone-900 text-sm placeholder:text-stone-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition" />
+          </div>
+          <div>
+            <label for="business" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Business Name &amp; Texas City</label>
+            <input id="business" type="text" name="business" required autocomplete="organization" placeholder="Lone Star Roofing, Dallas, TX" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-4 py-2.5 text-stone-900 text-sm placeholder:text-stone-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition" />
+          </div>
+          <div>
+            <label for="contact_info" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Email or Phone Number</label>
+            <input id="contact_info" type="text" name="contact_info" required autocomplete="email" placeholder="john@company.com or (214) 555-0198" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-4 py-2.5 text-stone-900 text-sm placeholder:text-stone-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition" />
+          </div>
+          <div>
+            <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">What do you need?</label>
+            <textarea id="message" name="message" rows="3" placeholder="New website, redesign, or landing page for leads..." class="w-full bg-stone-50 border border-stone-300 rounded-lg px-4 py-2.5 text-stone-900 text-sm placeholder:text-stone-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition"></textarea>
+          </div>
+
+          <button id="submit-btn" type="submit" class="btn-primary w-full inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold py-3.5 rounded-xl">
+            <svg id="spinner" class="hidden w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity=".25"/><path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <span id="submit-label">Send Request</span>
+          </button>
+
+          <p id="form-status" role="status" aria-live="polite" class="hidden text-sm text-stone-700 rounded-lg px-4 py-3 border border-orange-300 bg-orange-50"></p>
+        </form>
+      </div>
+    </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="py-12 px-4 border-t border-slate-800 text-center text-xs text-slate-500">
+      <a href="#top" class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-slate-300 hover:text-orange-400 transition mb-6">
+        <span aria-hidden="true">↑</span> Back to top
+      </a>
+      <p>&copy; 2026 Subamori Digital · Founded by Josep Arismendiz · Web Design &amp; Local SEO for Texas Businesses · <a href="mailto:subamoridigital@gmail.com" class="text-slate-400 hover:text-white break-all">subamoridigital@gmail.com</a></p>
+    </footer>
+  </div>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div id="drawer-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-slate-950 border-l border-slate-800 z-50 p-6 md:hidden flex flex-col" aria-label="Mobile navigation" aria-modal="true" role="dialog">
+    <div class="flex items-center justify-between mb-8">
+      <span class="font-display font-bold text-white">Menu</span>
+      <button id="close-btn" type="button" class="w-10 h-10 rounded-lg border border-slate-700 text-slate-300 hover:border-orange-500 text-xl leading-none" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="flex flex-col gap-2 text-lg" aria-label="Mobile">
+      <a href="#services" class="drawer-link py-3 px-3 rounded-lg hover:bg-slate-900 hover:text-orange-400 transition">Services</a>
+      <a href="#demos" class="drawer-link py-3 px-3 rounded-lg hover:bg-slate-900 hover:text-orange-400 transition">Live Demos</a>
+      <a href="#packages" class="drawer-link py-3 px-3 rounded-lg hover:bg-slate-900 hover:text-orange-400 transition">Packages</a>
+      <a href="#process" class="drawer-link py-3 px-3 rounded-lg hover:bg-slate-900 hover:text-orange-400 transition">Process</a>
+      <a href="#faq" class="drawer-link py-3 px-3 rounded-lg hover:bg-slate-900 hover:text-orange-400 transition">FAQ</a>
+    </nav>
+    <a href="#contact" class="drawer-link btn-primary mt-auto bg-orange-600 hover:bg-orange-500 text-white font-semibold px-5 py-3.5 rounded-xl text-center">Get a Free Demo</a>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-800 border border-orange-500/40 text-white text-sm px-4 py-2.5 rounded-lg shadow-xl z-50">Email copied to clipboard</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ---------- Scroll progress ---------- */
+  const progress = $('#scroll-progress');
+  const updateProgress = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = h > 0 ? (scrollY / h) * 100 + '%' : '0%';
+  };
+  addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  /* ---------- Scroll reveal with failsafes ---------- */
+  const revealEls = $$('.reveal');
+  const reveal = el => el.classList.add('is-visible');
+  const revealWithin = el => { reveal(el); $$('.reveal', el).forEach(reveal); };
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(reveal);
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+
+    // Anchor jumps reveal the whole target section immediately
+    const jump = hash => {
+      if (!hash || hash.length < 2) return;
+      const t = document.getElementById(hash.slice(1));
+      if (t) revealWithin(t);
+    };
+    addEventListener('hashchange', () => jump(location.hash));
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', () => jump(a.getAttribute('href'))));
+    jump(location.hash);
+
+    // Safety net: nothing stays hidden after 2.5s
+    setTimeout(() => revealEls.forEach(reveal), 2500);
+  }
+
+  /* ---------- Hero spotlight + demo tilt (desktop pointers only) ---------- */
+  if (finePointer && !reduceMotion) {
+    const hero = $('#top');
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+
+    $$('[data-tilt]').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--rx', ((y - 0.5) * -5).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', ((x - 0.5) * 7).toFixed(2) + 'deg');
+        el.style.setProperty('--mx', (x * 100) + '%');
+        el.style.setProperty('--my', (y * 100) + '%');
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  /* ---------- FAQ accordion: native <details> kept, height animated ---------- */
+  $$('.faq-item').forEach(item => {
+    if (item.open) item.classList.add('is-open');
+    $('summary', item).addEventListener('click', e => {
+      e.preventDefault();
+      item.open || item.classList.contains('is-open') ? collapse(item) : expand(item);
+    });
+  });
+  function expand(item) {
+    item.open = true;
+    if (reduceMotion) { item.classList.add('is-open'); return; }
+    requestAnimationFrame(() => requestAnimationFrame(() => item.classList.add('is-open')));
+  }
+  function collapse(item) {
+    item.classList.remove('is-open');
+    if (reduceMotion) { item.open = false; return; }
+    const wrap = $('.faq-wrap', item);
+    const done = e => {
+      if (e.target !== wrap || item.classList.contains('is-open')) return;
+      item.open = false;
+      wrap.removeEventListener('transitionend', done);
+    };
+    wrap.addEventListener('transitionend', done);
+  }
+
+  /* ---------- Mobile drawer: focus trap, inert page, focus return ---------- */
+  const drawer = $('#mobile-drawer');
+  const backdrop = $('#drawer-backdrop');
+  const menuBtn = $('#menu-btn');
+  const closeBtn = $('#close-btn');
+  const page = $('#page');
+  let lastFocus = null;
+  const drawerFocusables = () => $$('a[href], button:not([disabled])', drawer);
+  const isOpen = () => drawer.classList.contains('open');
+
+  function openDrawer() {
+    lastFocus = document.activeElement;
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    page.inert = true;
+    page.setAttribute('aria-hidden', 'true');
+    closeBtn.focus();
+  }
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    page.inert = false;
+    page.removeAttribute('aria-hidden');
+    (lastFocus || menuBtn).focus();
+  }
+  menuBtn.addEventListener('click', openDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  $$('.drawer-link').forEach(l => l.addEventListener('click', closeDrawer));
+
+  document.addEventListener('keydown', e => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { closeDrawer(); return; }
+    if (e.key !== 'Tab') return;
+    const f = drawerFocusables();
+    const first = f[0], last = f[f.length - 1];
+    if (!drawer.contains(document.activeElement)) { e.preventDefault(); first.focus(); return; }
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- Active nav link ---------- */
+  const navLinks = $$('[data-nav]');
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  navLinks.map(l => $(l.getAttribute('href'))).filter(Boolean).forEach(s => navObserver.observe(s));
+
+  /* ---------- Service / package selection (visible chips, editable) ---------- */
+  const industrySelect = $('#industry-select');
+  const planSelect = $('#plan-select');
+  const industryField = $('#industry-field');
+  const planField = $('#plan-field');
+  const contextBar = $('#context-bar');
+  const badges = $('#badges');
+  const liveRegion = $('#selection-live');
+  const messageField = $('#message');
+  const planCards = $$('[data-plan-card]');
+
+  function renderSelection() {
+    industryField.value = industrySelect.value;
+    planField.value = planSelect.value;
+    badges.replaceChildren();
+
+    const items = [[industrySelect, 'Service'], [planSelect, 'Package']].filter(([s]) => s.value);
+    contextBar.classList.toggle('hidden', items.length === 0);
+
+    items.forEach(([sel, label]) => {
+      const chip = document.createElement('span');
+      chip.className = 'inline-flex items-center gap-1.5 bg-orange-100 border border-orange-300 text-orange-900 text-xs font-semibold pl-3 pr-1 py-1 rounded-full max-w-full';
+      const text = document.createElement('span');
+      text.className = 'truncate';
+      text.textContent = `${label}: ${sel.value}`;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'shrink-0 w-6 h-6 rounded-full hover:bg-orange-200 text-orange-900 leading-none';
+      remove.setAttribute('aria-label', `Remove ${label}`);
+      remove.textContent = '×';
+      remove.addEventListener('click', () => { sel.value = ''; renderSelection(); sel.focus(); });
+      chip.append(text, remove);
+      badges.append(chip);
+    });
+
+    // Highlight the chosen package card
+    planCards.forEach(card => card.classList.toggle('is-selected', card.dataset.planCard === planSelect.value));
+
+    liveRegion.textContent = items.length
+      ? 'Selected: ' + items.map(([s]) => s.value).join(', ')
+      : 'No service selected';
+  }
+
+  industrySelect.addEventListener('change', renderSelection);
+  planSelect.addEventListener('change', renderSelection);
+  $('#clear-selection').addEventListener('click', () => {
+    industrySelect.value = '';
+    planSelect.value = '';
+    renderSelection();
+  });
+
+  // Demo CTAs preselect the industry. The starter note only fills an EMPTY message box,
+  // so text the visitor already typed is never overwritten.
+  $$('.industry-cta').forEach(btn => {
+    btn.addEventListener('click', () => {
+      industrySelect.value = btn.dataset.industry;
+      renderSelection();
+      if (messageField.value.trim() === '') {
+        messageField.value = `I'm interested in a demo for: ${btn.dataset.industry}.`;
+      }
+    });
+  });
+
+  // Package CTAs preselect the plan
+  $$('.plan-cta').forEach(btn => {
+    btn.addEventListener('click', () => {
+      planSelect.value = btn.dataset.plan;
+      renderSelection();
+    });
+  });
+
+  renderSelection();
+
+  /* ---------- Copy email ---------- */
+  const copyBtn = $('#copy-email');
+  const toast = $('#toast');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('subamoridigital@gmail.com');
+      toast.textContent = 'Email copied to clipboard';
+    } catch {
+      toast.textContent = 'Copy failed. Please copy the email manually.';
+    }
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove('show'), 2000);
+  });
+
+  /* ---------- Form feedback: never disables inputs before the browser submits ---------- */
+  const form = $('#lead-form');
+  const submitBtn = $('#submit-btn');
+  const submitLabel = $('#submit-label');
+  const spinner = $('#spinner');
+  const status = $('#form-status');
+  let submitting = false;
+  let slowTimer = null;
+
+  form.addEventListener('submit', e => {
+    if (submitting) { e.preventDefault(); return; }
+    submitting = true;
+    submitBtn.setAttribute('aria-busy', 'true');
+    spinner.classList.remove('hidden');
+    submitLabel.textContent = 'Sending your request…';
+    status.textContent = 'Sending securely to our inbox…';
+    status.classList.remove('hidden');
+    slowTimer = setTimeout(() => {
+      status.textContent = 'Taking longer than expected? Email subamoridigital@gmail.com and we will reply within one business day.';
+    }, 8000);
+  });
+
+  addEventListener('pageshow', () => {
+    submitting = false;
+    clearTimeout(slowTimer);
+    submitBtn.removeAttribute('aria-busy');
+    spinner.classList.add('hidden');
+    submitLabel.textContent = 'Send Request';
+    status.classList.add('hidden');
+    status.textContent = '';
+  });
+})();
+</script>
+</body>
+</html>
