@@ -15,17 +15,17 @@
         extend: {
           fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
           colors: {
-            brand: '#e11d48',
-            brandDark: '#be123c',
-            wa: '#16a34a',
-            ink: '#0f172a'
+            brand: '#7c6cf0',
+            brandDark: '#6353d4',
+            wa: '#34a88f',
+            ink: '#312e4f'
           }
         }
       }
     };
   </script>
   <style>
-    body { background: #f1f5f9; color: #0f172a; }
+    body { background: linear-gradient(180deg, #faf8ff 0%, #f3f7f6 100%); color: #312e4f; }
     .retail-card {
       box-shadow: 0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.05);
       transition: transform .26s cubic-bezier(.22,1,.36,1), box-shadow .26s cubic-bezier(.22,1,.36,1), border-color .2s ease;
@@ -33,7 +33,7 @@
     .retail-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 16px 34px rgba(15,23,42,.12);
-      border-color: rgba(225,29,72,.35);
+      border-color: rgba(124,108,240,.35);
     }
     .retail-card img { transition: transform .35s cubic-bezier(.22,1,.36,1); }
     .retail-card:hover img { transform: scale(1.06); }
@@ -43,12 +43,12 @@
     }
     .rise-in { animation: riseIn .42s cubic-bezier(.22,1,.36,1) both; }
     .field { width: 100%; border-radius: .65rem; border: 1px solid #cbd5e1; background: #fff; padding: .55rem .75rem; font-size: .875rem; color: #0f172a; transition: border-color .15s, box-shadow .15s; }
-    .field:focus { outline: none; border-color: #e11d48; box-shadow: 0 0 0 3px rgba(225,29,72,.14); }
+    .field:focus { outline: none; border-color: #7c6cf0; box-shadow: 0 0 0 3px rgba(124,108,240,.18); }
   </style>
 </head>
 <body class="min-h-screen antialiased">
 
-  <div class="bg-ink text-white text-xs">
+  <div class="bg-violet-950/90 text-violet-50 text-xs">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2">
       <div class="flex items-center gap-2 font-medium">
         <span class="rounded bg-brand px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide">Shalom</span>
@@ -56,9 +56,9 @@
       </div>
       <div class="flex items-center gap-4 text-slate-300">
         <a href="https://www.tiktok.com/@cesarstore18" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-white transition">
-          <span class="h-2 w-2 rounded-full bg-rose-500 animate-ping"></span> TikTok LIVE @cesarstore18
+          <span class="h-2 w-2 rounded-full bg-violet-500 animate-ping"></span> TikTok LIVE @cesarstore18
         </a>
-        <button id="btnAdminOpen" type="button" class="inline-flex items-center gap-1 font-semibold text-amber-300 hover:text-amber-200 transition">
+        <button id="btnAdminOpen" type="button" class="inline-flex items-center gap-1 font-semibold text-amber-200 hover:text-amber-100 transition">
           <i data-lucide="package" class="h-3.5 w-3.5"></i> Inventario interno
         </button>
       </div>
@@ -68,7 +68,7 @@
   <header class="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
       <a href="#" class="flex shrink-0 items-center gap-2.5">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-rose-700 text-white font-extrabold text-sm shadow-sm">C18</div>
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-400 to-indigo-400 text-white font-extrabold text-sm shadow-sm">C18</div>
         <div class="leading-none">
           <div class="text-base font-extrabold text-ink">cesar<span class="text-brand">store</span></div>
           <div class="mt-0.5 text-[11px] font-medium text-slate-500">Lima · Perú</div>
@@ -90,23 +90,23 @@
   </header>
 
   <main class="mx-auto max-w-7xl px-4 py-6 space-y-6">
-    <section class="rise-in relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-950 via-slate-900 to-rose-950 p-6 sm:p-8 text-white shadow-lg">
+    <section class="rise-in relative overflow-hidden rounded-3xl bg-gradient-to-r from-violet-100 via-sky-100 to-emerald-100 p-6 sm:p-8 text-slate-800 shadow-sm border border-violet-200/70">
       <div class="relative z-10 grid gap-6 md:grid-cols-[1.5fr_1fr] md:items-center">
         <div>
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-rose-200 ring-1 ring-white/15">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white/75 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-violet-700 ring-1 ring-violet-200">
             Stock verificado · Lima &amp; Provincias
           </span>
           <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">
-            Celulares originales con <span class="text-rose-400">despacho inmediato</span>
+            Celulares originales con <span class="text-violet-600">despacho inmediato</span>
           </h1>
-          <p class="mt-2 max-w-xl text-sm text-slate-300">
+          <p class="mt-2 max-w-xl text-sm text-slate-600">
             Equipos sellados y seminuevos revisados. Apartado directo por WhatsApp con recojo en Lima o guía Shalom.
           </p>
         </div>
-        <div class="grid grid-cols-3 gap-3 rounded-2xl bg-white/10 p-4 backdrop-blur-sm ring-1 ring-white/10 text-center">
-          <div><div id="kpiDisp" class="text-2xl font-extrabold text-emerald-400">0</div><div class="text-[11px] text-slate-300">En stock</div></div>
-          <div class="border-x border-white/15"><div class="text-2xl font-extrabold text-rose-300">24h</div><div class="text-[11px] text-slate-300">Despacho</div></div>
-          <div><div class="text-2xl font-extrabold text-amber-300">100%</div><div class="text-[11px] text-slate-300">Garantía</div></div>
+        <div class="grid grid-cols-3 gap-3 rounded-2xl bg-white/75 p-4 backdrop-blur-sm ring-1 ring-white/80 text-center">
+          <div><div id="kpiDisp" class="text-2xl font-extrabold text-emerald-600">0</div><div class="text-[11px] text-slate-500">En stock</div></div>
+          <div class="border-x border-white/15"><div class="text-2xl font-extrabold text-violet-600">24h</div><div class="text-[11px] text-slate-500">Despacho</div></div>
+          <div><div class="text-2xl font-extrabold text-amber-600">100%</div><div class="text-[11px] text-slate-500">Garantía</div></div>
         </div>
       </div>
     </section>
@@ -118,7 +118,7 @@
           <h2 class="text-lg font-extrabold text-ink">Gestión de inventario interno</h2>
         </div>
         <div class="flex gap-2">
-          <button id="btnReset" type="button" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100">Restablecer demo</button>
+          <button id="btnReset" type="button" class="rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 hover:bg-violet-100">Restablecer demo</button>
           <button id="btnAdminClose" type="button" class="rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800">Cerrar</button>
         </div>
       </div>
@@ -248,10 +248,10 @@
     function renderSideFilters() {
       const stocks = [['todos','Todos'],['disponible','Con stock'],['pocas','Últimas unidades']];
       document.getElementById('stockFilters').innerHTML = stocks.map(([v,l]) => `
-        <label class="flex cursor-pointer items-center gap-2 text-slate-700"><input type="radio" name="sf" value="${v}" ${stockFilter===v?'checked':''} class="accent-brand" /> ${l}</label>`).join('');
+        <label class="flex cursor-pointer items-center gap-2 text-slate-700"><input type="radio" name="sf" value="${v}" ${stockFilter===v?'checked':''} class="accent-violet-500" /> ${l}</label>`).join('');
       const conds = ['todos','Sellado','Seminuevo','Accesorio'];
       document.getElementById('condFilters').innerHTML = conds.map((c) => `
-        <label class="flex cursor-pointer items-center gap-2 text-slate-700"><input type="radio" name="cf" value="${c}" ${condFilter===c?'checked':''} class="accent-brand" /> ${c==='todos'?'Todas':c}</label>`).join('');
+        <label class="flex cursor-pointer items-center gap-2 text-slate-700"><input type="radio" name="cf" value="${c}" ${condFilter===c?'checked':''} class="accent-violet-500" /> ${c==='todos'?'Todas':c}</label>`).join('');
     }
 
     function match(p) {
@@ -284,9 +284,9 @@
             <button type="button" data-detail="${p.id}" class="relative h-52 w-full overflow-hidden bg-slate-100 text-left">
               <img src="${imgSrc}" alt="${esc(p.modelo)}" loading="lazy" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'" class="h-full w-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent"></div>
-              ${pct ? `<span class="absolute left-3 top-3 rounded-md bg-brand px-2 py-0.5 text-[11px] font-extrabold text-white shadow">-${pct}%</span>` : ''}
+              ${pct ? `<span class="absolute left-3 top-3 rounded-md bg-rose-200 px-2 py-0.5 text-[11px] font-extrabold text-rose-900 shadow-sm">-${pct}%</span>` : ''}
               <span class="absolute right-3 top-3 rounded-full px-2.5 py-0.5 text-[11px] font-bold shadow-sm ${
-                p.estado==='disponible' ? 'bg-emerald-500 text-white' : p.estado==='pocas' ? 'bg-amber-400 text-ink' : 'bg-slate-700 text-white'
+                p.estado==='disponible' ? 'bg-emerald-200 text-emerald-900' : p.estado==='pocas' ? 'bg-amber-200 text-amber-900' : 'bg-slate-200 text-slate-700'
               }">${ESTADO_TXT[p.estado]}</span>
             </button>
             <div class="flex flex-1 flex-col p-4">
@@ -321,7 +321,7 @@
           <div class="flex items-center gap-1.5">
             <button data-act="cycle" data-id="${p.id}" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold hover:bg-slate-50">${ESTADO_TXT[p.estado]}</button>
             <button data-act="price" data-id="${p.id}" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold hover:bg-slate-50">Precio</button>
-            <button data-act="del" data-id="${p.id}" class="rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100">Borrar</button>
+            <button data-act="del" data-id="${p.id}" class="rounded-lg bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700 hover:bg-violet-100">Borrar</button>
           </div>
         </div>`).join('');
     }
