@@ -1,305 +1,390 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cesar Store 18 · Equipos y Stock en Lima, Perú</title>
+  <title>Cesar Store 18 · Celulares y Accesorios en Lima</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
-          },
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
           colors: {
-            base: '#070b14',
-            surface: '#0d1424',
-            elevated: '#131d33',
-            wa: '#22c55e',
-            accent: '#38bdf8'
+            brand: '#e11d48',
+            brandDark: '#be123c',
+            wa: '#16a34a',
+            surface: '#f5f6f8'
           }
         }
       }
     };
   </script>
   <style>
-    body {
-      background-color: #070b14;
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.14), transparent),
-        radial-gradient(ellipse 55% 35% at 88% 12%, rgba(34, 197, 94, 0.10), transparent);
-      color: #f1f5f9;
-    }
-    .glass {
-      background: rgba(7, 11, 20, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .card-surface {
-      background: linear-gradient(180deg, rgba(19, 29, 51, 0.92) 0%, rgba(10, 16, 30, 0.98) 100%);
-    }
-    .field-input {
-      width: 100%;
-      border-radius: 0.75rem;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(7, 11, 20, 0.85);
-      padding: 0.625rem 0.875rem;
-      font-size: 0.875rem;
-      color: #f8fafc;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .field-input::placeholder { color: #64748b; }
-    .field-input:focus {
-      outline: none;
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .pop-in { animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    body { background: #f5f6f8; color: #111827; }
+    .card-shadow { box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04); }
+    .card-shadow:hover { box-shadow: 0 12px 28px rgba(15, 23, 42, 0.11); }
+    .field { width: 100%; border-radius: 0.5rem; border: 1px solid #d1d5db; background: #fff; padding: 0.55rem 0.75rem; font-size: 0.875rem; color: #111827; }
+    .field:focus { outline: none; border-color: #e11d48; box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14); }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-accent/30 selection:text-white">
-  <div class="sticky top-0 z-40 border-b border-white/10 glass">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-      <a href="#" class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-wa to-accent font-mono text-sm font-bold text-slate-950 shadow-lg shadow-wa/20">C18</div>
-        <div class="leading-tight">
-          <div class="text-sm font-extrabold tracking-tight text-white">Cesar Store 18</div>
-          <div class="text-[11px] text-slate-400">Lima · Envíos Shalom</div>
-        </div>
-      </a>
-      <div class="flex items-center gap-2">
-        <a href="https://www.tiktok.com/@cesarstore18" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-rose-400/50 hover:bg-rose-500/10 transition">
-          <span class="h-2 w-2 rounded-full bg-rose-500 animate-pulse"></span> TikTok LIVE
-        </a>
-        <button id="btnAdminOpen" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-elevated px-3.5 py-2 text-xs font-semibold text-slate-100 hover:border-accent/60 hover:text-white transition">
-          <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5 text-accent"></i> Inventario
+<body class="min-h-screen antialiased">
+
+  <!-- Top promo bar -->
+  <div class="bg-slate-950 text-white text-xs">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="rounded bg-brand px-1.5 py-0.5 text-[10px] font-extrabold uppercase">Shalom</span>
+        <span>Envíos a todo el Perú · Entrega directa en Lima</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-300">
+        <a href="https://www.tiktok.com/@cesarstore18" target="_blank" rel="noopener" class="hover:text-white">TikTok LIVE @cesarstore18</a>
+        <button id="btnAdminOpen" type="button" class="inline-flex items-center gap-1 font-semibold text-amber-300 hover:text-amber-200">
+          <i data-lucide="package" class="h-3.5 w-3.5"></i> Inventario interno
         </button>
       </div>
     </div>
   </div>
 
-  <header class="mx-auto max-w-6xl px-4 pt-16 sm:pt-20 pb-10">
-    <div class="grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
-      <div class="space-y-4">
-        <div class="inline-flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-wa/30 bg-wa/10 px-3 py-1 text-xs font-semibold text-emerald-300">
-            <i data-lucide="badge-check" class="h-3.5 w-3.5"></i> Tienda verificada · Lima
-          </span>
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-semibold text-amber-200">
-            <i data-lucide="package-check" class="h-3.5 w-3.5"></i> Envíos por Shalom a todo el Perú
-          </span>
+  <!-- Main Header + Search -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3.5">
+      <a href="#" class="flex shrink-0 items-center gap-2.5">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white font-extrabold text-sm tracking-tight">C18</div>
+        <div class="leading-none">
+          <div class="text-base font-extrabold text-slate-950">cesar<span class="text-brand">store</span></div>
+          <div class="mt-0.5 text-[11px] font-medium text-slate-500">Lima · Perú</div>
         </div>
-        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.08]">
-          Equipos listos para entrega, <span class="bg-gradient-to-r from-accent via-emerald-300 to-wa bg-clip-text text-transparent">stock al día.</span>
-        </h1>
-        <p class="max-w-2xl text-sm sm:text-base text-slate-200/90 leading-relaxed">
-          Consulta disponibilidad real de iPhone, Samsung, Xiaomi y accesorios. Confirma por WhatsApp en un toque o coordina recojo en Lima y agencia Shalom.
-        </p>
+      </a>
+
+      <div class="relative flex-1">
+        <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+        <input id="searchInput" type="search" placeholder="¿Qué equipo estás buscando? (iPhone 15, Galaxy S23, Redmi...)"
+               class="w-full rounded-full border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand focus:bg-white focus:outline-none" />
       </div>
-      <div class="grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-surface/90 p-4">
-        <div class="rounded-xl bg-base/70 p-3.5 border border-white/5">
-          <div class="text-[11px] uppercase tracking-wider text-slate-400">Disponibles</div>
-          <div id="heroDisp" class="mt-1 font-mono text-2xl font-bold text-emerald-400">0</div>
-        </div>
-        <div class="rounded-xl bg-base/70 p-3.5 border border-white/5">
-          <div class="text-[11px] uppercase tracking-wider text-slate-400">Cobertura</div>
-          <div class="mt-1 text-sm font-bold text-white">24 regiones</div>
-          <div class="text-[11px] text-slate-400">Shalom / Lima</div>
-        </div>
-      </div>
+
+      <a href="https://wa.me/51935711298" target="_blank" rel="noopener"
+         class="hidden sm:inline-flex shrink-0 items-center gap-2 rounded-full bg-wa px-4 py-2.5 text-xs font-bold text-white hover:brightness-105">
+        <i data-lucide="message-circle" class="h-4 w-4"></i> WhatsApp
+      </a>
     </div>
 
-    <div class="mt-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-      <div class="relative flex-1 max-w-md">
-        <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
-        <input id="searchInput" type="search" placeholder="Buscar modelo, GB o condición..." class="field-input pl-10" />
-      </div>
-      <div id="filters" class="flex flex-wrap gap-2"></div>
-    </div>
+    <!-- Category strip -->
+    <nav id="catStrip" class="border-t border-slate-100 bg-white">
+      <div class="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4 py-2 text-xs font-semibold"></div>
+    </nav>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 pb-16 space-y-14">
-    <section>
-      <div class="mb-5 flex items-center justify-between">
-        <h2 class="text-lg font-bold text-white">Catálogo actual</h2>
-        <span id="countLabel" class="font-mono text-xs text-slate-400"></span>
+  <main class="mx-auto max-w-7xl px-4 py-6">
+    <!-- Compact Store Banner -->
+    <section class="mb-6 grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 card-shadow md:grid-cols-[1.5fr_1fr] md:items-center">
+      <div>
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-brand">
+          CATÁLOGO ACTUALIZADO · STOCK EN VIVO
+        </div>
+        <h1 class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
+          Celulares originales y accesorios con garantía local
+        </h1>
+        <p class="mt-1.5 text-sm text-slate-600">
+          Equipos sellados y seminuevos verificados. Reserva por WhatsApp con recojo en Lima o despacho por agencia Shalom.
+        </p>
       </div>
-      <div id="catalogGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
-      <div id="emptyState" class="hidden rounded-2xl border border-dashed border-white/15 bg-surface/50 py-14 text-center">
-        <p class="text-sm font-medium text-slate-300">No hay equipos que coincidan con ese filtro.</p>
-        <button id="btnClearFilters" type="button" class="mt-3 rounded-lg bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/15">Ver todo el catálogo</button>
+      <div class="grid grid-cols-3 gap-2.5 rounded-xl bg-slate-50 p-3 border border-slate-100 text-center">
+        <div>
+          <div id="kpiDisp" class="text-xl font-extrabold text-slate-950">0</div>
+          <div class="text-[11px] text-slate-500">En stock</div>
+        </div>
+        <div class="border-x border-slate-200">
+          <div class="text-xl font-extrabold text-brand">24h</div>
+          <div class="text-[11px] text-slate-500">Despacho</div>
+        </div>
+        <div>
+          <div class="text-xl font-extrabold text-wa">100%</div>
+          <div class="text-[11px] text-slate-500">Verificados</div>
+        </div>
       </div>
     </section>
 
-    <section id="adminPanel" class="hidden pop-in rounded-3xl border border-accent/30 bg-surface/95 p-5 sm:p-7 shadow-2xl shadow-black/50 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+    <!-- Admin Panel (hidden until PIN) -->
+    <section id="adminPanel" class="hidden mb-8 rounded-2xl border-2 border-slate-900 bg-white p-5 card-shadow space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
         <div>
-          <span class="font-mono text-[11px] uppercase tracking-widest text-accent">Modo interno</span>
-          <h2 class="text-xl font-extrabold text-white">Control de inventario</h2>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand">Panel del dueño</span>
+          <h2 class="text-lg font-extrabold text-slate-950">Gestión de inventario interno</h2>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="btnReset" type="button" class="rounded-xl border border-rose-400/30 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/20">Restablecer demo</button>
-          <button id="btnAdminClose" type="button" class="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10">Ocultar panel</button>
+        <div class="flex gap-2">
+          <button id="btnReset" type="button" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100">Restablecer demo</button>
+          <button id="btnAdminClose" type="button" class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800">Cerrar</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div class="rounded-2xl border border-white/10 bg-base/70 p-4"><div class="text-xs text-slate-400">Total ítems</div><div id="statTotal" class="mt-1 font-mono text-2xl font-bold text-white">0</div></div>
-        <div class="rounded-2xl border border-white/10 bg-base/70 p-4"><div class="text-xs text-slate-400">Disponibles</div><div id="statDisp" class="mt-1 font-mono text-2xl font-bold text-emerald-400">0</div></div>
-        <div class="rounded-2xl border border-white/10 bg-base/70 p-4"><div class="text-xs text-slate-400">Vendidos</div><div id="statVend" class="mt-1 font-mono text-2xl font-bold text-rose-400">0</div></div>
-        <div class="rounded-2xl border border-white/10 bg-base/70 p-4"><div class="text-xs text-slate-400">Stock activo (S/)</div><div id="statValor" class="mt-1 font-mono text-2xl font-bold text-accent">S/ 0</div></div>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-xl bg-slate-50 p-3.5 border border-slate-200"><div class="text-xs text-slate-500">Total</div><div id="statTotal" class="text-xl font-extrabold">0</div></div>
+        <div class="rounded-xl bg-slate-50 p-3.5 border border-slate-200"><div class="text-xs text-slate-500">Disponibles</div><div id="statDisp" class="text-xl font-extrabold text-emerald-600">0</div></div>
+        <div class="rounded-xl bg-slate-50 p-3.5 border border-slate-200"><div class="text-xs text-slate-500">Vendidos</div><div id="statVend" class="text-xl font-extrabold text-rose-600">0</div></div>
+        <div class="rounded-xl bg-slate-50 p-3.5 border border-slate-200"><div class="text-xs text-slate-500">Valor stock</div><div id="statValor" class="text-xl font-extrabold text-slate-900">S/ 0</div></div>
       </div>
 
-      <form id="addForm" class="rounded-2xl border border-white/10 bg-base/60 p-4 sm:p-5 space-y-4">
-        <div class="text-sm font-bold text-white">Registrar equipo</div>
-        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-          <input name="marca" required placeholder="Marca (Apple)" class="field-input" />
-          <input name="modelo" required placeholder="Modelo (iPhone 14 Pro)" class="field-input" />
-          <input name="gb" required type="number" min="0" placeholder="GB (0 = acc.)" class="field-input" />
-          <select name="condicion" class="field-input">
-            <option>Sellado</option><option>Seminuevo 98% bat.</option><option>Seminuevo</option><option>Accesorio</option>
-          </select>
-          <input name="precio" required type="number" min="0" step="1" placeholder="Precio S/" class="field-input" />
-          <select name="estado" class="field-input">
-            <option value="disponible">Disponible</option><option value="pocas">Pocas unidades</option><option value="vendido">Vendido</option>
-          </select>
-        </div>
-        <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-wa px-4 py-2.5 text-sm font-bold text-slate-950 hover:brightness-110 transition">
-          <i data-lucide="plus" class="h-4 w-4"></i> Guardar en catálogo
-        </button>
+      <form id="addForm" class="grid gap-2.5 rounded-xl bg-slate-50 p-4 border border-slate-200 sm:grid-cols-2 lg:grid-cols-7">
+        <input name="marca" required placeholder="Marca" class="field" />
+        <input name="modelo" required placeholder="Modelo" class="field lg:col-span-2" />
+        <input name="gb" required type="number" min="0" placeholder="GB (0=acc)" class="field" />
+        <select name="condicion" class="field">
+          <option>Sellado</option><option>Seminuevo 98%</option><option>Seminuevo</option><option>Accesorio</option>
+        </select>
+        <input name="precio" required type="number" min="0" placeholder="Precio S/" class="field" />
+        <select name="estado" class="field">
+          <option value="disponible">Disponible</option><option value="pocas">Pocas unid.</option><option value="vendido">Vendido</option>
+        </select>
+        <button type="submit" class="lg:col-span-7 rounded-lg bg-brand py-2.5 text-sm font-bold text-white hover:bg-brandDark">+ Agregar equipo al inventario</button>
       </form>
 
-      <div id="adminList" class="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-base/50"></div>
+      <div id="adminList" class="divide-y divide-slate-100 rounded-xl border border-slate-200"></div>
     </section>
 
-    <section class="grid gap-4 sm:grid-cols-3">
-      <div class="rounded-2xl border border-white/10 bg-surface/70 p-5"><div class="font-mono text-xs font-bold text-accent">01 · ELIGE</div><h3 class="mt-2 font-bold text-white">Filtra y revisa el stock</h3><p class="mt-1 text-sm text-slate-400">Verifica capacidad, condición y precio actualizado antes de apartar.</p></div>
-      <div class="rounded-2xl border border-white/10 bg-surface/70 p-5"><div class="font-mono text-xs font-bold text-emerald-400">02 · CONFIRMA</div><h3 class="mt-2 font-bold text-white">Cierra por WhatsApp</h3><p class="mt-1 text-sm text-slate-400">Recibes el mensaje listo con el modelo exacto para coordinar pago.</p></div>
-      <div class="rounded-2xl border border-white/10 bg-surface/70 p-5"><div class="font-mono text-xs font-bold text-amber-300">03 · RECIBE</div><h3 class="mt-2 font-bold text-white">Lima o agencia Shalom</h3><p class="mt-1 text-sm text-slate-400">Despacho seguro con guía de envío para provincias.</p></div>
-    </section>
+    <!-- Layout: Sidebar + Grid -->
+    <div class="grid gap-6 lg:grid-cols-[240px_1fr]">
+      <aside class="space-y-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 card-shadow space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-slate-900">Filtros</h2>
+            <button id="btnClear" type="button" class="text-xs font-semibold text-brand hover:underline">Limpiar</button>
+          </div>
+          <div>
+            <p class="mb-2 text-xs font-bold uppercase tracking-wide text-slate-400">Disponibilidad</p>
+            <div id="stockFilters" class="space-y-1.5 text-sm"></div>
+          </div>
+          <div class="border-t border-slate-100 pt-3">
+            <p class="mb-2 text-xs font-bold uppercase tracking-wide text-slate-400">Condición</p>
+            <div id="condFilters" class="space-y-1.5 text-sm"></div>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="mb-4 flex items-center justify-between">
+          <div id="resultsTitle" class="text-sm font-bold text-slate-800">Todos los equipos</div>
+          <div id="resultsCount" class="text-xs font-medium text-slate-500"></div>
+        </div>
+        <div id="catalogGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+        <div id="emptyBox" class="hidden rounded-2xl border border-slate-200 bg-white p-12 text-center">
+          <p class="text-sm font-semibold text-slate-700">No se encontraron equipos con esos filtros.</p>
+          <button id="btnEmptyReset" type="button" class="mt-3 rounded-lg bg-brand px-4 py-2 text-xs font-bold text-white">Ver todo</button>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <footer class="border-t border-white/10 bg-surface/60 py-8">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row text-xs text-slate-400">
-      <div>© <span id="year"></span> Cesar Store 18 · Lima, Perú</div>
-      <a href="https://wa.me/51935711298" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-wa px-4 py-2 font-bold text-slate-950 hover:brightness-110 transition">
-        <i data-lucide="message-circle" class="h-4 w-4"></i> +51 935 711 298
-      </a>
+  <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-xs text-slate-500">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row">
+      <div>© <span id="year"></span> Cesar Store 18 · Lima, Perú · Envíos vía Shalom</div>
+      <a href="https://wa.me/51935711298" target="_blank" rel="noopener" class="font-bold text-wa hover:underline">WhatsApp: +51 935 711 298</a>
     </div>
   </footer>
 
-  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <form id="loginForm" class="pop-in w-full max-w-sm rounded-2xl border border-white/15 bg-elevated p-6 space-y-4">
-      <div class="flex items-center gap-2.5">
-        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/15 text-accent"><i data-lucide="key-round" class="h-4 w-4"></i></div>
-        <div><h3 class="text-sm font-bold text-white">Acceso a inventario</h3><p class="text-xs text-slate-400">Demo PIN: <span class="font-mono text-slate-200">1234</span></p></div>
-      </div>
-      <input id="pinInput" type="password" inputmode="numeric" placeholder="Ingresa el PIN" class="field-input" autocomplete="off" />
-      <p id="loginError" class="hidden text-xs font-medium text-rose-400">PIN incorrecto.</p>
+  <!-- PIN Modal -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+    <form id="pinForm" class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl space-y-4">
+      <h3 class="text-base font-extrabold text-slate-950">Acceso a inventario</h3>
+      <p class="text-xs text-slate-500">PIN de prueba para la demo: <strong class="font-mono text-slate-900">1234</strong></p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN" class="field" required />
+      <p id="pinErr" class="hidden text-xs font-semibold text-rose-600">PIN incorrecto.</p>
       <div class="flex gap-2">
-        <button type="button" id="btnLoginCancel" class="flex-1 rounded-xl border border-white/10 py-2 text-xs font-semibold text-slate-300 hover:bg-white/5">Cancelar</button>
-        <button type="submit" class="flex-1 rounded-xl bg-accent py-2 text-xs font-bold text-slate-950 hover:brightness-110">Entrar</button>
+        <button type="button" id="pinCancel" class="flex-1 rounded-lg border border-slate-300 py-2 text-xs font-semibold">Cancelar</button>
+        <button type="submit" class="flex-1 rounded-lg bg-slate-950 py-2 text-xs font-bold text-white">Entrar</button>
       </div>
     </form>
   </div>
 
-  <div id="priceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <form id="priceForm" class="pop-in w-full max-w-sm rounded-2xl border border-white/15 bg-elevated p-6 space-y-4">
-      <h3 id="priceTitle" class="text-sm font-bold text-white">Actualizar precio</h3>
-      <input id="priceInput" type="number" min="0" step="1" class="field-input font-mono" required />
+  <!-- Price Modal -->
+  <div id="priceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4">
+    <form id="priceForm" class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl space-y-4">
+      <h3 id="priceTitle" class="text-base font-extrabold text-slate-950">Editar precio</h3>
+      <input id="priceInput" type="number" min="0" class="field font-semibold" required />
       <div class="flex gap-2">
-        <button type="button" id="btnPriceCancel" class="flex-1 rounded-xl border border-white/10 py-2 text-xs font-semibold text-slate-300 hover:bg-white/5">Cancelar</button>
-        <button type="submit" class="flex-1 rounded-xl bg-wa py-2 text-xs font-bold text-slate-950 hover:brightness-110">Guardar</button>
+        <button type="button" id="priceCancel" class="flex-1 rounded-lg border border-slate-300 py-2 text-xs font-semibold">Cancelar</button>
+        <button type="submit" class="flex-1 rounded-lg bg-brand py-2 text-xs font-bold text-white">Guardar</button>
       </div>
     </form>
   </div>
 
-  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 rounded-xl border border-white/15 bg-slate-950/95 px-4 py-2.5 text-xs font-semibold text-white shadow-2xl"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slate-950 px-4 py-2.5 text-xs font-bold text-white shadow-xl"></div>
 
   <script>
-    const STORAGE_KEY = 'cesarstore18_inv_v2';
-    const WA_NUMBER = '51935711298';
-    const ADMIN_PIN = '1234';
+    // Producción: reemplazar loadInv / saveInv por Firestore onSnapshot()
+    const KEY = 'cesarstore18_cool_v1', WA = '51935711298', PIN = '1234';
     const SEED = [
-      { id: '1', marca: 'Apple', modelo: 'iPhone 15 Pro', gb: 256, condicion: 'Sellado', precio: 4599, estado: 'disponible' },
-      { id: '2', marca: 'Apple', modelo: 'iPhone 13', gb: 128, condicion: 'Seminuevo 98% bat.', precio: 1990, estado: 'pocas' },
-      { id: '3', marca: 'Apple', modelo: 'iPhone 11', gb: 128, condicion: 'Seminuevo 98% bat.', precio: 1190, estado: 'vendido' },
-      { id: '4', marca: 'Samsung', modelo: 'Galaxy S23 Ultra', gb: 256, condicion: 'Sellado', precio: 3650, estado: 'disponible' },
-      { id: '5', marca: 'Xiaomi', modelo: 'Redmi Note 13 Pro', gb: 256, condicion: 'Sellado', precio: 1080, estado: 'pocas' },
-      { id: '6', marca: 'Apple', modelo: 'Cargador Original 20W', gb: 0, condicion: 'Accesorio', precio: 109, estado: 'disponible' }
+      { id: '1', marca: 'Apple', modelo: 'iPhone 15 Pro 5G', gb: 256, condicion: 'Sellado', precio: 4599, antes: 4999, estado: 'disponible' },
+      { id: '2', marca: 'Apple', modelo: 'iPhone 13', gb: 128, condicion: 'Seminuevo 98%', precio: 1990, antes: 2290, estado: 'pocas' },
+      { id: '3', marca: 'Apple', modelo: 'iPhone 11', gb: 128, condicion: 'Seminuevo 98%', precio: 1190, antes: 1390, estado: 'vendido' },
+      { id: '4', marca: 'Samsung', modelo: 'Galaxy S23 Ultra', gb: 256, condicion: 'Sellado', precio: 3650, antes: 4099, estado: 'disponible' },
+      { id: '5', marca: 'Xiaomi', modelo: 'Redmi Note 13 Pro', gb: 256, condicion: 'Sellado', precio: 1080, antes: 1249, estado: 'pocas' },
+      { id: '6', marca: 'Apple', modelo: 'Cargador Original 20W', gb: 0, condicion: 'Accesorio', precio: 109, antes: 149, estado: 'disponible' }
     ];
     const ESTADOS = ['disponible', 'pocas', 'vendido'];
-    const ESTADO_TEXT = { disponible: 'Disponible', pocas: 'Últimas unidades', vendido: 'Vendido' };
-    let inventory = (() => { try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : structuredClone(SEED); } catch { return structuredClone(SEED); } })();
-    let filterCat = 'Todos', queryText = '', editingPriceId = null;
-    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    const fmtPen = (n) => 'S/ ' + Number(n || 0).toLocaleString('es-PE');
-    const persist = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(inventory)); } catch {} };
-    function notify(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(notify._t); notify._t = setTimeout(() => el.classList.add('hidden'), 2200); }
-    function statusBadge(estado) {
-      if (estado === 'disponible') return '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 ring-1 ring-emerald-500/30"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Disponible</span>';
-      if (estado === 'pocas') return '<span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-200 ring-1 ring-amber-500/30"><span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>Últimas unidades</span>';
-      return '<span class="inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 px-2.5 py-1 text-[11px] font-semibold text-rose-300 ring-1 ring-rose-500/30">Vendido</span>';
+    const ESTADO_TXT = { disponible: 'Disponible', pocas: 'Últimas unidades', vendido: 'Agotado' };
+
+    let inv = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || structuredClone(SEED); } catch { return structuredClone(SEED); } })();
+    let cat = 'Todos', stockFilter = 'todos', condFilter = 'todos', q = '', editId = null;
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const pen = (n) => 'S/ ' + Number(n || 0).toLocaleString('es-PE', { minimumFractionDigits: 2 });
+    const saveInv = () => { try { localStorage.setItem(KEY, JSON.stringify(inv)); } catch {} };
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.remove('hidden');
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add('hidden'), 2000);
     }
-    function renderFilters() {
+
+    function phoneSvg(marca) {
+      const tone = marca.toLowerCase().includes('apple') ? '#111827' : marca.toLowerCase().includes('samsung') ? '#1d4ed8' : '#ea580c';
+      return `<svg viewBox="0 0 120 140" class="h-28 w-24 drop-shadow-sm" fill="none">
+        <rect x="24" y="10" width="72" height="120" rx="14" fill="${tone}"/>
+        <rect x="29" y="16" width="62" height="108" rx="10" fill="#f8fafc"/>
+        <rect x="46" y="21" width="28" height="5" rx="2.5" fill="#cbd5e1"/>
+        <circle cx="60" cy="70" r="18" fill="#e2e8f0"/>
+        <text x="60" y="74" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">${esc(marca.slice(0,7).toUpperCase())}</text>
+      </svg>`;
+    }
+
+    function renderCats() {
       const cats = ['Todos', 'iPhone', 'Samsung', 'Xiaomi', 'Accesorios'];
-      document.getElementById('filters').innerHTML = cats.map((c) => `<button data-cat="${c}" type="button" class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${c === filterCat ? 'bg-white text-slate-950' : 'border border-white/10 bg-surface text-slate-300 hover:border-white/25'}">${c}</button>`).join('');
+      document.querySelector('#catStrip > div').innerHTML = cats.map((c) => `
+        <button data-cat="${c}" type="button" class="whitespace-nowrap rounded-lg px-3.5 py-1.5 transition ${
+          cat === c ? 'bg-brand text-white' : 'text-slate-700 hover:bg-slate-100'
+        }">${c}</button>`).join('');
     }
-    function matchItem(p) {
+
+    function renderSideFilters() {
+      const stocks = [['todos','Todos'],['disponible','Con stock'],['pocas','Últimas unidades']];
+      document.getElementById('stockFilters').innerHTML = stocks.map(([v,l]) => `
+        <label class="flex cursor-pointer items-center gap-2 text-slate-700">
+          <input type="radio" name="sf" value="${v}" ${stockFilter===v?'checked':''} class="accent-brand" /> ${l}
+        </label>`).join('');
+      const conds = ['todos','Sellado','Seminuevo','Accesorio'];
+      document.getElementById('condFilters').innerHTML = conds.map((c) => `
+        <label class="flex cursor-pointer items-center gap-2 text-slate-700">
+          <input type="radio" name="cf" value="${c}" ${condFilter===c?'checked':''} class="accent-brand" /> ${c==='todos'?'Todas':c}
+        </label>`).join('');
+    }
+
+    function match(p) {
       const b = p.marca.toLowerCase(), m = p.modelo.toLowerCase();
-      const okCat = filterCat === 'Todos' || (filterCat === 'iPhone' && b.includes('apple') && m.includes('iphone')) || (filterCat === 'Samsung' && b.includes('samsung')) || (filterCat === 'Xiaomi' && b.includes('xiaomi')) || (filterCat === 'Accesorios' && (p.gb === 0 || p.condicion.toLowerCase().includes('accesorio')));
-      if (!okCat) return false;
-      if (!queryText) return true;
-      const hay = `${p.marca} ${p.modelo} ${p.gb}gb ${p.condicion}`.toLowerCase();
-      return queryText.split(/\s+/).every((t) => hay.includes(t));
+      if (cat === 'iPhone' && !(b.includes('apple') && m.includes('iphone'))) return false;
+      if (cat === 'Samsung' && !b.includes('samsung')) return false;
+      if (cat === 'Xiaomi' && !b.includes('xiaomi')) return false;
+      if (cat === 'Accesorios' && p.gb > 0 && !p.condicion.toLowerCase().includes('accesorio')) return false;
+      if (stockFilter !== 'todos' && p.estado !== stockFilter) return false;
+      if (condFilter !== 'todos' && !p.condicion.toLowerCase().includes(condFilter.toLowerCase())) return false;
+      if (!q) return true;
+      return q.split(/\s+/).every((t) => `${p.marca} ${p.modelo} ${p.gb}gb ${p.condicion}`.toLowerCase().includes(t));
     }
+
     function renderCatalog() {
-      const items = inventory.filter(matchItem), grid = document.getElementById('catalogGrid');
-      document.getElementById('countLabel').textContent = `${items.length} equipo(s)`;
-      document.getElementById('emptyState').classList.toggle('hidden', items.length > 0);
-      document.getElementById('heroDisp').textContent = inventory.filter((p) => p.estado !== 'vendido').length;
-      grid.innerHTML = items.map((p) => {
+      const list = inv.filter(match);
+      const grid = document.getElementById('catalogGrid');
+      document.getElementById('kpiDisp').textContent = inv.filter((p) => p.estado !== 'vendido').length;
+      document.getElementById('resultsTitle').textContent = cat === 'Todos' ? 'Catálogo destacado' : cat;
+      document.getElementById('resultsCount').textContent = `${list.length} resultado(s)`;
+      document.getElementById('emptyBox').classList.toggle('hidden', list.length > 0);
+
+      grid.innerHTML = list.map((p) => {
         const sold = p.estado === 'vendido';
-        const msg = encodeURIComponent(`Hola César, vi ${p.modelo}${p.gb ? ` ${p.gb}GB` : ''} (${fmtPen(p.precio)}) en tu catálogo. ¿Sigue disponible para Lima o envío por Shalom?`);
-        return `<article class="card-surface group flex flex-col justify-between rounded-2xl border border-white/10 p-5 transition hover:border-accent/40 ${sold ? 'opacity-70' : ''}"><div><div class="flex items-start justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">${esc(p.marca)}</span>${statusBadge(p.estado)}</div><h3 class="mt-2.5 text-lg font-extrabold tracking-tight text-white">${esc(p.modelo)}</h3><div class="mt-2.5 flex flex-wrap gap-1.5 text-xs">${p.gb > 0 ? `<span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-slate-200">${p.gb} GB</span>` : ''}<span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-slate-300">${esc(p.condicion)}</span></div></div><div class="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4"><div class="font-mono text-xl font-bold text-white">${fmtPen(p.precio)}</div>${sold ? '<span class="rounded-xl bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-500">Agotado</span>' : `<a href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-xl bg-wa px-3.5 py-2 text-xs font-bold text-slate-950 hover:brightness-110 transition">WhatsApp</a>`}</div></article>`;
+        const pct = p.antes && p.antes > p.precio ? Math.round((1 - p.precio / p.antes) * 100) : 0;
+        const msg = encodeURIComponent(`Hola César, quiero consultar por ${p.modelo}${p.gb ? ` ${p.gb}GB` : ''} (${pen(p.precio)}). ¿Disponible para Lima o Shalom?`);
+        return `
+          <article class="flex flex-col rounded-2xl border border-slate-200 bg-white card-shadow transition overflow-hidden ${sold ? 'opacity-65' : ''}">
+            <div class="relative flex h-44 items-center justify-center bg-slate-50/80 border-b border-slate-100">
+              ${phoneSvg(p.marca)}
+              ${pct ? `<span class="absolute left-3 top-3 rounded-md bg-brand px-2 py-0.5 text-[11px] font-extrabold text-white">-${pct}%</span>` : ''}
+              <span class="absolute right-3 top-3 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                p.estado==='disponible' ? 'bg-emerald-100 text-emerald-800' : p.estado==='pocas' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-600'
+              }">${ESTADO_TXT[p.estado]}</span>
+            </div>
+            <div class="flex flex-1 flex-col p-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${esc(p.marca)}</div>
+              <h3 class="mt-0.5 text-sm font-extrabold text-slate-900">${esc(p.modelo)}</h3>
+              <p class="mt-1 text-xs text-slate-500">${p.gb ? `${p.gb} GB · ` : ''}${esc(p.condicion)}</p>
+              <div class="mt-3">
+                ${p.antes && p.antes > p.precio ? `<div class="text-xs text-slate-400 line-through">${pen(p.antes)}</div>` : ''}
+                <div class="text-lg font-extrabold text-slate-950">${pen(p.precio)}</div>
+              </div>
+              <div class="mt-2 space-y-1 text-[11px] text-emerald-700 font-medium">
+                <div>✓ Recojo en Lima · Envío Shalom</div>
+              </div>
+              <div class="mt-4 pt-2">
+                ${sold
+                  ? '<button disabled class="w-full rounded-xl bg-slate-100 py-2.5 text-xs font-bold text-slate-400 cursor-not-allowed">Agotado</button>'
+                  : `<a href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-wa py-2.5 text-xs font-bold text-white hover:brightness-105">Comprar por WhatsApp</a>`}
+              </div>
+            </div>
+          </article>`;
       }).join('');
     }
+
     function renderAdmin() {
-      const active = inventory.filter((p) => p.estado !== 'vendido');
-      document.getElementById('statTotal').textContent = inventory.length;
-      document.getElementById('statDisp').textContent = inventory.filter((p) => p.estado === 'disponible').length;
-      document.getElementById('statVend').textContent = inventory.filter((p) => p.estado === 'vendido').length;
-      document.getElementById('statValor').textContent = fmtPen(active.reduce((a, b) => a + Number(b.precio || 0), 0));
-      document.getElementById('adminList').innerHTML = inventory.map((p) => `<div class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"><div><div class="font-bold text-white">${esc(p.modelo)} <span class="font-mono text-xs text-slate-400">${p.gb ? `${p.gb}GB` : 'ACC'}</span></div><div class="text-xs text-slate-400">${esc(p.marca)} · ${esc(p.condicion)} · <span class="font-mono text-slate-200">${fmtPen(p.precio)}</span></div></div><div class="flex flex-wrap items-center gap-2">${statusBadge(p.estado)}<button data-act="cycle" data-id="${p.id}" type="button" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/10">Estado</button><button data-act="price" data-id="${p.id}" type="button" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/10">Precio</button><button data-act="del" data-id="${p.id}" type="button" class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20">Borrar</button></div></div>`).join('');
+      const active = inv.filter((p) => p.estado !== 'vendido');
+      document.getElementById('statTotal').textContent = inv.length;
+      document.getElementById('statDisp').textContent = inv.filter((p) => p.estado === 'disponible').length;
+      document.getElementById('statVend').textContent = inv.filter((p) => p.estado === 'vendido').length;
+      document.getElementById('statValor').textContent = pen(active.reduce((s, p) => s + Number(p.precio || 0), 0));
+      document.getElementById('adminList').innerHTML = inv.map((p) => `
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
+          <div><strong class="text-slate-900">${esc(p.modelo)}</strong> <span class="text-xs text-slate-500">${p.gb ? p.gb+'GB · ' : ''}${esc(p.condicion)} · ${pen(p.precio)}</span></div>
+          <div class="flex items-center gap-1.5">
+            <button data-act="cycle" data-id="${p.id}" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold hover:bg-slate-50">${ESTADO_TXT[p.estado]}</button>
+            <button data-act="price" data-id="${p.id}" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold hover:bg-slate-50">Precio</button>
+            <button data-act="del" data-id="${p.id}" class="rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100">Borrar</button>
+          </div>
+        </div>`).join('');
     }
-    function syncAll() { persist(); renderCatalog(); renderAdmin(); if (window.lucide) lucide.createIcons(); }
-    document.getElementById('filters').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; filterCat = b.dataset.cat; renderFilters(); renderCatalog(); });
-    document.getElementById('btnClearFilters').addEventListener('click', () => { filterCat = 'Todos'; queryText = ''; document.getElementById('searchInput').value = ''; renderFilters(); renderCatalog(); });
-    document.getElementById('searchInput').addEventListener('input', (e) => { queryText = e.target.value.trim().toLowerCase(); renderCatalog(); });
-    const loginModal = document.getElementById('loginModal');
-    const toggleModal = (el, show) => { el.classList.toggle('hidden', !show); el.classList.toggle('flex', show); };
-    document.getElementById('btnAdminOpen').addEventListener('click', () => { document.getElementById('pinInput').value = ''; document.getElementById('loginError').classList.add('hidden'); toggleModal(loginModal, true); setTimeout(() => document.getElementById('pinInput').focus(), 40); });
-    document.getElementById('btnLoginCancel').addEventListener('click', () => toggleModal(loginModal, false));
-    document.getElementById('loginForm').addEventListener('submit', (e) => { e.preventDefault(); if (document.getElementById('pinInput').value.trim() === ADMIN_PIN) { toggleModal(loginModal, false); const panel = document.getElementById('adminPanel'); panel.classList.remove('hidden'); panel.scrollIntoView({ behavior: 'smooth' }); notify('Inventario desbloqueado'); } else { document.getElementById('loginError').classList.remove('hidden'); } });
+
+    function sync() { saveInv(); renderCats(); renderSideFilters(); renderCatalog(); renderAdmin(); if (window.lucide) lucide.createIcons(); }
+
+    document.getElementById('catStrip').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; sync(); });
+    document.getElementById('stockFilters').addEventListener('change', (e) => { stockFilter = e.target.value; renderCatalog(); });
+    document.getElementById('condFilters').addEventListener('change', (e) => { condFilter = e.target.value; renderCatalog(); });
+    document.getElementById('searchInput').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); renderCatalog(); });
+    const clearAll = () => { cat='Todos'; stockFilter='todos'; condFilter='todos'; q=''; document.getElementById('searchInput').value=''; sync(); };
+    document.getElementById('btnClear').addEventListener('click', clearAll);
+    document.getElementById('btnEmptyReset').addEventListener('click', clearAll);
+
+    const toggle = (id, show) => { const el = document.getElementById(id); el.classList.toggle('hidden', !show); el.classList.toggle('flex', show); };
+    document.getElementById('btnAdminOpen').addEventListener('click', () => { document.getElementById('pinInput').value=''; document.getElementById('pinErr').classList.add('hidden'); toggle('pinModal', true); });
+    document.getElementById('pinCancel').addEventListener('click', () => toggle('pinModal', false));
+    document.getElementById('pinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (document.getElementById('pinInput').value.trim() === PIN) { toggle('pinModal', false); document.getElementById('adminPanel').classList.remove('hidden'); toast('Inventario abierto'); }
+      else document.getElementById('pinErr').classList.remove('hidden');
+    });
     document.getElementById('btnAdminClose').addEventListener('click', () => document.getElementById('adminPanel').classList.add('hidden'));
-    document.getElementById('addForm').addEventListener('submit', (e) => { e.preventDefault(); const fd = new FormData(e.target); inventory.unshift({ id: String(Date.now()), marca: String(fd.get('marca')).trim(), modelo: String(fd.get('modelo')).trim(), gb: Number(fd.get('gb') || 0), condicion: String(fd.get('condicion')), precio: Number(fd.get('precio') || 0), estado: String(fd.get('estado')) }); e.target.reset(); syncAll(); notify('Equipo añadido'); });
-    const priceModal = document.getElementById('priceModal');
-    document.getElementById('adminList').addEventListener('click', (e) => { const btn = e.target.closest('[data-act]'); if (!btn) return; const item = inventory.find((x) => x.id === btn.dataset.id); if (!item) return; if (btn.dataset.act === 'cycle') { item.estado = ESTADOS[(ESTADOS.indexOf(item.estado) + 1) % ESTADOS.length]; syncAll(); notify(`${item.modelo} → ${ESTADO_TEXT[item.estado]}`); } else if (btn.dataset.act === 'price') { editingPriceId = item.id; document.getElementById('priceTitle').textContent = `Precio · ${item.modelo}`; document.getElementById('priceInput').value = item.precio; toggleModal(priceModal, true); } else if (btn.dataset.act === 'del') { inventory = inventory.filter((x) => x.id !== item.id); syncAll(); notify('Equipo eliminado'); } });
-    document.getElementById('btnPriceCancel').addEventListener('click', () => toggleModal(priceModal, false));
-    document.getElementById('priceForm').addEventListener('submit', (e) => { e.preventDefault(); const item = inventory.find((x) => x.id === editingPriceId); if (item) { item.precio = Number(document.getElementById('priceInput').value || 0); syncAll(); notify('Precio actualizado'); } toggleModal(priceModal, false); });
-    document.getElementById('btnReset').addEventListener('click', () => { inventory = structuredClone(SEED); syncAll(); notify('Demo restablecida'); });
+
+    document.getElementById('addForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const precio = Number(fd.get('precio') || 0);
+      inv.unshift({ id: String(Date.now()), marca: String(fd.get('marca')).trim(), modelo: String(fd.get('modelo')).trim(), gb: Number(fd.get('gb')||0), condicion: String(fd.get('condicion')), precio, antes: Math.round(precio*1.12), estado: String(fd.get('estado')) });
+      e.target.reset(); sync(); toast('Equipo agregado');
+    });
+
+    document.getElementById('adminList').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const item = inv.find((x) => x.id === b.dataset.id); if (!item) return;
+      if (b.dataset.act === 'cycle') { item.estado = ESTADOS[(ESTADOS.indexOf(item.estado)+1)%ESTADOS.length]; sync(); toast('Estado actualizado'); }
+      else if (b.dataset.act === 'price') { editId = item.id; document.getElementById('priceTitle').textContent = 'Precio · ' + item.modelo; document.getElementById('priceInput').value = item.precio; toggle('priceModal', true); }
+      else if (b.dataset.act === 'del') { inv = inv.filter((x) => x.id !== item.id); sync(); toast('Eliminado'); }
+    });
+    document.getElementById('priceCancel').addEventListener('click', () => toggle('priceModal', false));
+    document.getElementById('priceForm').addEventListener('submit', (e) => { e.preventDefault(); const item = inv.find((x) => x.id === editId); if (item) item.precio = Number(document.getElementById('priceInput').value || 0); toggle('priceModal', false); sync(); toast('Precio guardado'); });
+    document.getElementById('btnReset').addEventListener('click', () => { inv = structuredClone(SEED); sync(); toast('Demo restablecida'); });
+
     document.getElementById('year').textContent = new Date().getFullYear();
-    renderFilters(); syncAll();
+    sync();
   </script>
 </body>
 </html>
