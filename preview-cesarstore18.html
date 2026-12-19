@@ -37,7 +37,7 @@
       color: #f1f5f9;
     }
     .glass {
-      background: rgba(13, 20, 36, 0.78);
+      background: rgba(7, 11, 20, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
@@ -88,7 +88,7 @@
     </div>
   </div>
 
-  <header class="mx-auto max-w-6xl px-4 pt-10 pb-8">
+  <header class="mx-auto max-w-6xl px-4 pt-16 sm:pt-20 pb-10">
     <div class="grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
       <div class="space-y-4">
         <div class="inline-flex flex-wrap items-center gap-2">
@@ -102,7 +102,7 @@
         <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.08]">
           Equipos listos para entrega, <span class="bg-gradient-to-r from-accent via-emerald-300 to-wa bg-clip-text text-transparent">stock al día.</span>
         </h1>
-        <p class="max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+        <p class="max-w-2xl text-sm sm:text-base text-slate-200/90 leading-relaxed">
           Consulta disponibilidad real de iPhone, Samsung, Xiaomi y accesorios. Confirma por WhatsApp en un toque o coordina recojo en Lima y agencia Shalom.
         </p>
       </div>
@@ -271,7 +271,7 @@
       grid.innerHTML = items.map((p) => {
         const sold = p.estado === 'vendido';
         const msg = encodeURIComponent(`Hola César, vi ${p.modelo}${p.gb ? ` ${p.gb}GB` : ''} (${fmtPen(p.precio)}) en tu catálogo. ¿Sigue disponible para Lima o envío por Shalom?`);
-        return `<article class="card-surface group flex flex-col justify-between rounded-2xl border border-white/10 p-5 transition hover:border-accent/40 ${sold ? 'opacity-55' : ''}"><div><div class="flex items-start justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">${esc(p.marca)}</span>${statusBadge(p.estado)}</div><h3 class="mt-2.5 text-lg font-extrabold tracking-tight text-white">${esc(p.modelo)}</h3><div class="mt-2.5 flex flex-wrap gap-1.5 text-xs">${p.gb > 0 ? `<span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-slate-200">${p.gb} GB</span>` : ''}<span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-slate-300">${esc(p.condicion)}</span></div></div><div class="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4"><div class="font-mono text-xl font-bold text-white">${fmtPen(p.precio)}</div>${sold ? '<span class="rounded-xl bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-500">Agotado</span>' : `<a href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-xl bg-wa px-3.5 py-2 text-xs font-bold text-slate-950 hover:brightness-110 transition">WhatsApp</a>`}</div></article>`;
+        return `<article class="card-surface group flex flex-col justify-between rounded-2xl border border-white/10 p-5 transition hover:border-accent/40 ${sold ? 'opacity-70' : ''}"><div><div class="flex items-start justify-between gap-2"><span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">${esc(p.marca)}</span>${statusBadge(p.estado)}</div><h3 class="mt-2.5 text-lg font-extrabold tracking-tight text-white">${esc(p.modelo)}</h3><div class="mt-2.5 flex flex-wrap gap-1.5 text-xs">${p.gb > 0 ? `<span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-slate-200">${p.gb} GB</span>` : ''}<span class="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-slate-300">${esc(p.condicion)}</span></div></div><div class="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4"><div class="font-mono text-xl font-bold text-white">${fmtPen(p.precio)}</div>${sold ? '<span class="rounded-xl bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-500">Agotado</span>' : `<a href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-xl bg-wa px-3.5 py-2 text-xs font-bold text-slate-950 hover:brightness-110 transition">WhatsApp</a>`}</div></article>`;
       }).join('');
     }
     function renderAdmin() {
